@@ -272,6 +272,12 @@ message DescribeGroupAccumulationResponse {
 
   // Per-lite-topic accumulation, keyed by lite topic name.
   map<string, GroupAccumulation> lite_topic_accumulation = 4;
+
+  // On success, true if every required stage (topic discovery when needed
+  // and statistics collection) found brokers and received a result from
+  // each queried broker. If false, even a zero total may be partial.
+  // Absence means completeness is unknown.
+  optional bool complete = 5;
 }
 
 // Query the time span of messages consumed by a group across its topics.
